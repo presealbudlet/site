@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Publish the current `redesign` branch to the unlisted preview at
-# https://www.gdmunion.co.uk/a2b96c2733/
+# https://www.gdmunion.co.uk/bf54eda290/
 #
 # What it does:
 #   1. Builds the site with the preview path as its base URL.
-#   2. Copies the build into static/a2b96c2733/ on `main`, using a temporary
+#   2. Copies the build into static/bf54eda290/ on `main`, using a temporary
 #      worktree so your own checkout stays where it is.
 #   3. Commits and pushes `main`, which triggers the GitHub Pages deploy.
 #
@@ -15,7 +15,7 @@
 
 set -euo pipefail
 
-PREVIEW=a2b96c2733
+PREVIEW=bf54eda290
 BASE_URL="https://www.gdmunion.co.uk/$PREVIEW"
 
 cd "$(git rev-parse --show-toplevel)"

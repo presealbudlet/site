@@ -1527,6 +1527,287 @@ html:has(dialog[open]) { overflow: hidden; }
   background: var(--blue);
 }
 
+/* ─── 14b. FAQ tabs + union busting narrative cards ──────────────
+   The FAQ has two tabs (faq.js): the questions above, and one flip card per
+   leaflet (data/unionbusting.toml). */
+
+/* Tabs: same voice as .section-subtitle, the cyan bar marks the open tab */
+.faq-tabs {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2rem;
+  margin: -0.75rem 0 2.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.faq-tabs[hidden] { display: none; }
+
+.faq-tab {
+  position: relative;
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.005em;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  padding: 0.5rem 0 0.9rem;
+  cursor: pointer;
+}
+
+.faq-tab::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--cyan);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.faq-tab:hover,
+.faq-tab[aria-selected="true"]        { color: var(--blue); }
+.faq-tab[aria-selected="true"]::after { transform: scaleX(1); }
+
+/* The questions panel keeps the two-column grid: its columns sit straight
+   in .faq-cols. The cards panel spans both columns. */
+.faq-panel--questions { display: contents; }
+.faq-panel--narrative { grid-column: 1 / -1; scroll-margin-top: calc(var(--nav-h) + 1rem); }
+.faq-panel[hidden]    { display: none !important; }
+
+/* Without JS both panels show; give the cards some room below the questions */
+.faq-tabs[hidden] ~ .faq-panel--narrative { margin-top: 3.5rem; }
+
+.faq-cols .myth-intro { max-width: 640px; margin: 0 0 2rem; }
+
+/* Cards. Both faces share one grid cell, so a card grows to fit its longer
+   side. Front: claim (light orange) over our response (navy). Back: our
+   answer (light blue). */
+.myth-grid {
+  --orange-tint:   #FFF1E3;
+  --orange:        #F28C28;
+  --orange-dark:   #A84F07;
+  --orange-bright: #FFA647;   /* orange text on navy */
+  --blue-tint:     #E8F3FE;
+
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem 1.5rem;
+}
+
+.myth-card {
+  display: block;
+  cursor: pointer;
+  border-radius: 14px;
+  -webkit-perspective: 1400px;
+  perspective: 1400px;
+}
+
+.myth-card-inner {
+  display: grid;
+  height: 100%;
+  min-height: 15rem;
+  -webkit-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+  /* Never put `filter` here: it flattens the 3D flip (see .precedent-card-inner) */
+}
+
+.myth-card.is-flipped .myth-card-inner {
+  -webkit-transform: rotateY(180deg);
+  transform: rotateY(180deg);
+}
+
+.myth-card-face {
+  grid-area: 1 / 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 24px -12px rgba(1, 21, 72, 0.25);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.myth-card-front {
+  overflow: hidden;
+  background: var(--navy);
+  border-color: var(--navy);
+}
+
+.myth-card-back {
+  padding: 1.5rem 1.6rem 1.6rem;
+  background: var(--blue-tint);
+  border-color: rgba(21, 101, 192, 0.14);
+  -webkit-transform: rotateY(180deg);
+  transform: rotateY(180deg);
+}
+
+/* Flip icon, as on the precedent cards, tinted to each face. On the back
+   it's a button that flips the card back. */
+.myth-card-flip {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  background: none;
+  opacity: 0.7;
+}
+
+span.myth-card-flip   { pointer-events: none; }
+button.myth-card-flip { cursor: pointer; }
+button.myth-card-flip:hover { opacity: 1; }
+
+.myth-card-flip svg { width: 15px; height: 15px; }
+.myth-card-arg  .myth-card-flip { color: var(--orange-dark); }
+.myth-card-back .myth-card-flip { color: var(--blue); }
+
+/* Small uppercase label with the site's short accent bar beside it */
+.myth-card-label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  padding-right: 2.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.myth-card-label::before {
+  content: '';
+  width: 20px;
+  height: 3px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.myth-card-arg     .myth-card-label         { color: var(--orange-dark); }
+.myth-card-arg     .myth-card-label::before { background: var(--orange); }
+.myth-card-counter .myth-card-label         { color: rgba(255, 255, 255, 0.7); }
+.myth-card-counter .myth-card-label::before { background: var(--orange); }
+.myth-card-back    .myth-card-label         { color: var(--blue); }
+.myth-card-back    .myth-card-label::before { background: var(--cyan); }
+
+/* Front, top: the line you may have heard */
+.myth-card-arg {
+  position: relative;
+  padding: 1.5rem 1.6rem 1.4rem;
+  background: var(--orange-tint);
+}
+
+.myth-card-quote {
+  font-size: 1.1rem;
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.45;
+  text-wrap: pretty;
+  color: var(--navy);
+}
+
+/* Front, bottom: our response, the leaflet's headline + subheadline */
+.myth-card-counter {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.4rem 1.6rem 1.5rem;
+  border-top: 4px solid var(--orange);
+}
+
+.myth-card-headline {
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  color: var(--orange-bright);
+}
+
+.myth-card-sub {
+  margin-top: 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-wrap: pretty;
+  color: var(--white);
+}
+
+.myth-card-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 1.5rem;
+}
+
+.myth-card-hint {
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--orange-bright);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.myth-card-hint::after { content: ' \2192'; }
+.myth-card-hint:hover  { text-decoration: underline; text-underline-offset: 3px; }
+
+.myth-card-num {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Back: our answer */
+.myth-card-text p {
+  font-size: 0.975rem;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.myth-card-text p + p { margin-top: 0.75rem; }
+.myth-card-text strong { color: var(--navy); }
+
+/* Same link treatment as .section-content */
+.myth-card-text a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-color: var(--cyan);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 2px;
+}
+
+.myth-card-text a:hover { color: var(--blue-dark); text-decoration-color: var(--blue-dark); }
+
+/* Reduced motion: swap faces instead of spinning */
+@media (prefers-reduced-motion: reduce) {
+  .myth-card.is-flipped .myth-card-inner { transform: none; }
+  .myth-card-face { -webkit-backface-visibility: visible; backface-visibility: visible; }
+  .myth-card-back { transform: none; visibility: hidden; }
+  .myth-card.is-flipped .myth-card-front { visibility: hidden; }
+  .myth-card.is-flipped .myth-card-back  { visibility: visible; }
+}
+
+@media (max-width: 760px) {
+  .myth-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+}
+
 /* ─── 15. Footer ────────────────────────────────────────────────── */
 .footer {
   background: var(--navy);
@@ -1656,6 +1937,10 @@ html:has(dialog[open]) { overflow: hidden; }
   .faq-item summary::after   { transition: transform 0.2s ease, color 0.15s; }
 
   .precedent-card-inner      { transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.3, 1); }
+
+  .faq-tab                   { transition: color 0.15s; }
+  .faq-tab::after            { transition: transform 0.2s ease; }
+  .myth-card-inner           { transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.3, 1); }
 }
 
 /* ─── 18. Responsive ────────────────────────────────────────────── */

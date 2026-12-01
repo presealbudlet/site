@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ get_url(path='style.css') }}?v={{ get_hash(path='style.css', sha256=true) | truncate(length=12, end='') }}">
-  <noscript><style>dialog.demand-dialog{display:block;position:static;margin:1rem 0;border:0}.demand-more-btn,.demand-dialog-close{display:none}</style></noscript>
+  <noscript><style>dialog.demand-dialog{display:block;position:static;margin:1rem 0;border:0}.demand-more-btn,.demand-dialog-close{display:none}.myth-card-inner{display:block}.myth-card-face{-webkit-backface-visibility:visible;backface-visibility:visible}.myth-card-back{transform:none;margin-top:0.75rem}[data-flip],.myth-card-flip{display:none}.myth-card{cursor:auto}</style></noscript>
 </head>
 <body>
 
@@ -268,9 +268,21 @@
      the rest on the right. Each column grows on its own as answers open. #}
   {% set faq_topic_count = faqs.topics | length %}
   {% set faq_split = (faq_topic_count + 1) / 2 | round(method="floor") %}
+  {% set unionbusting = load_data(path="data/unionbusting.toml") %}
+  {% set ub_count = unionbusting.card | length %}
   <section id="faq" class="section">
     <div class="faq-cols">
       <h2 class="section-title">FAQ</h2>
+
+      {# Two tabs: the usual questions, and the union busting narrative cards.
+         The tab bar is hidden until faq.js runs; without JS both panels show,
+         one after the other. #}
+      <div class="faq-tabs" role="tablist" aria-label="FAQ" hidden>
+        <button type="button" class="faq-tab" role="tab" id="tab-faq-questions" aria-controls="faq-questions" aria-selected="true">Questions</button>
+        <button type="button" class="faq-tab" role="tab" id="tab-union-busting" aria-controls="union-busting" aria-selected="false" tabindex="-1">Union busting narrative</button>
+      </div>
+
+      <div class="faq-panel faq-panel--questions" id="faq-questions" role="tabpanel" aria-labelledby="tab-faq-questions">
       {% for col in [0, 1] %}
       <div class="faq-col section-content">
         {% for t in faqs.topics %}{% if (col == 0 and loop.index <= faq_split) or (col == 1 and loop.index > faq_split) %}
@@ -286,6 +298,45 @@
         {% endif %}{% endfor %}
       </div>
       {% endfor %}
+      </div>
+
+      {# Flip cards, one per leaflet (data/unionbusting.toml). Front: the line
+         you may have heard + our response. Back: our answer. faq.js flips
+         them; without JS both faces show, one under the other. #}
+      <div class="faq-panel faq-panel--narrative" id="union-busting" role="tabpanel" aria-labelledby="tab-union-busting">
+        <div class="section-content myth-intro">
+          <p>These are lines you may hear from management, or in “information sessions”, during a union campaign. Click a card to see our answer.</p>
+        </div>
+        <ul class="myth-grid" role="list">
+          {% for c in unionbusting.card %}
+          <li class="myth-card">
+            <div class="myth-card-inner">
+              <div class="myth-card-face myth-card-front">
+                <div class="myth-card-arg">
+                  <span class="myth-card-flip" aria-hidden="true">{% include "partials/flip-icon.html" %}</span>
+                  <p class="myth-card-label">You may have heard</p>
+                  <p class="myth-card-quote">“{{ c.quote }}”</p>
+                </div>
+                <div class="myth-card-counter">
+                  <p class="myth-card-label">Our response</p>
+                  <p class="myth-card-headline">{{ c.headline }}</p>
+                  <p class="myth-card-sub">{{ c.sub }}</p>
+                  <div class="myth-card-foot">
+                    <button type="button" class="myth-card-hint" data-flip>Read our answer</button>
+                    <span class="myth-card-num">{% if loop.index < 10 %}0{% endif %}{{ loop.index }} / {% if ub_count < 10 %}0{% endif %}{{ ub_count }}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="myth-card-face myth-card-back">
+                <button type="button" class="myth-card-flip" data-flip aria-label="Back to the claim">{% include "partials/flip-icon.html" %}</button>
+                <p class="myth-card-label">Our answer</p>
+                <div class="myth-card-text">{{ c.answer | markdown | safe }}</div>
+              </div>
+            </div>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
     </div>
   </section>
 

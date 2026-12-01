@@ -1,0 +1,140 @@
+# "Union busting narrative" tab of the FAQ: one card per line you may hear
+# from management during the campaign, matching our printed leaflets.
+#
+# Front of the card: `quote` (what you may have heard), then our response:
+# `headline` and `sub`. Back of the card: `answer` (markdown; separate
+# paragraphs with a blank line).
+#
+# Cards appear in this order and are numbered automatically (01 / 12 …).
+
+[[card]]
+quote = "Union changes will affect me even if I don’t join, and there’s no way to opt out."
+headline = "Now you’ve no say in company decisions."
+sub = "Not joining leaves you where you are. Joining gives you a voice."
+answer = """
+It’s true that changes negotiated by a union apply to everyone in the bargaining unit. But the same is true for unilateral company decisions: the change to Google’s AI principles and the recent re-orgs affected every one of us, and nobody was asked.
+
+Right now, if you disagree, your only real option is to quit. Our union adds a second option: negotiate change through our collective voice. If you choose not to participate in the discussion, you’ll be exactly where you are now.
+"""
+
+[[card]]
+quote = "I’ll lose the right to negotiate my own pay, bonuses and rewards for hard work."
+headline = "You keep your bonuses."
+sub = "Collective bargaining is about more than salaries."
+answer = """
+It’s up to us to decide what to put in the bargaining agreement. We won’t touch discretionary pay, including performance and retention bonuses. We are not seeking to change this: we know it’s part of what keeps GDM competitive.
+
+Some things are hard to fix alone. For example, restrictive contract clauses, like tight NDAs and long non-compete notice periods. We recently helped a colleague get such clauses lifted, but it took a resignation, legal risk, a press campaign and internal pressure (reported by [Tech Policy Press](https://www.techpolicy.press/the-google-whistleblower-taking-on-big-tech-over-its-role-in-gaza/) and openDemocracy). The same concern had been raised via internal channels and no change followed: the company keeps concerns private to dismiss them more easily. With our union we have the power to act collectively over concerns and make real change happen.
+"""
+
+[[card]]
+quote = "The union is an external organisation that will negotiate on my behalf."
+headline = "We are the union."
+sub = "GDM employees set priorities and negotiate."
+answer = """
+This campaign is run by us. We are all GDM employees, with some help from Googlers outside GDM. We are using a lot of our own free time and energy.
+
+One person from UTAW supports us, and we rely on them for legal advice. Everything else, from the organising to the demands to the conversations with colleagues, is done by Googlers.
+"""
+
+[[card]]
+quote = "A union is divisive. It brings bad press, creates an ‘us vs them’ narrative and hurts morale."
+headline = "We want to be proud of GDM."
+sub = "The company’s unilateral decisions hurt morale and reputation."
+answer = """
+The company has managed plenty of bad press without any help from UTAW: questionable military contracts, environmental damage, misinformation in ads, troubling choices about AI in education.
+
+Morale is already suffering. Many colleagues have left because they lost faith in the company’s direction.
+
+We want to feel proud about the company we are part of and the work we do. Good leaders are disempowered: having a formal workers’ voice can give them leverage and a chance to bring positive change.
+"""
+
+[[card]]
+quote = "It’s undemocratic: a small minority decides for everyone, and you have to pay to have a say."
+headline = "Everyone can have a say."
+sub = "We all get a formal voice. You choose whether to use it."
+answer = """
+Today, a small group of leaders makes decisions for the whole company, and we have no say at all.
+
+In our union, our negotiating positions, like our current demands, are decided democratically: one member, one vote. Elected representatives take those positions into negotiations. We also collect feedback from colleagues (members or not) to inform our positions. If you want to actively participate in the discussion, you can become a member.
+
+The fee is low (£8.70 a month) and covers legal representation and support, plus member discounts and benefits.
+"""
+
+[[card]]
+quote = "The union campaigns on issues it can’t legally negotiate. That’s misleading."
+headline = "Pay, hours, holidays are just the start."
+sub = "We don’t want to stop there. We will seek to extend the agreement."
+answer = """
+Statutory recognition gives us the right to bargain over pay, hours and holidays. That’s the legal minimum, and it’s our starting point. We will seek to extend the recognition agreement and widen the scope.
+
+Unions have a long record of bargaining on wider issues and of taking on social responsibility. In 1970s Australia, builders’ “green bans” protected communities and heritage sites. This year, dockworkers at over 100 ports struck against arms shipments to war zones.
+
+We campaign around ethics, safety and transparency because this is what matters to us. To get there, we need to start from statutory recognition.
+"""
+
+[[card]]
+quote = "There’s no sign of layoffs. The union is using fear, and it can’t stop layoffs anyway."
+headline = "Consultation before layoffs and re-orgs."
+sub = "The best time to organise is when you don’t urgently need to."
+answer = """
+We aren’t predicting layoffs. But building a union takes time, and the moment to do it is while our skills are in high demand. If cuts ever come, there will be no time to start from scratch. We’ve seen this at Google before.
+
+No union can promise the company will never make layoffs. But a recognised union gives employees a much stronger voice in negotiations over them, including the right to be consulted before redundancies.
+"""
+
+[[card]]
+quote = "The company is offering an employee-led council instead."
+headline = "Internal councils have no real power."
+sub = "Without bargaining rights, consultation is empty."
+answer = """
+If Google offers an employee council, it shows they take our campaign seriously and want an alternative that isn’t a union.
+
+However, such a body has no legal right to bargain. At most, it gets consulted. We’ve seen how that goes. Previous consultations, like Q&As and the Safety and Responsibility Council, have been toothless.
+
+A recognised union gives employees real power, and gives good leaders who feel disempowered in the current structure real leverage too.
+"""
+
+[[card]]
+quote = "This hurts GDM at a competitive moment, with OpenAI and Anthropic racing ahead."
+headline = "Unions don’t stop progress."
+sub = "Competitive and responsible aren’t opposites."
+answer = """
+History doesn’t support the idea that unions slow technology down. In *Power and Progress*, Nobel laureates Daron Acemoglu and Simon Johnson show how worker power has helped turn technological gains into shared prosperity.
+
+We choose what to negotiate on, and we won’t add unnecessary admin or negotiation. What we want is for the technology we build to be safe and to benefit society.
+"""
+
+[[card]]
+quote = "A union will hurt London tech, and Google will move the workforce to the US."
+headline = "The power shift isn’t our doing."
+sub = "London matters now. A win here powers an international effort."
+answer = """
+Geopolitical pressure weighs far more on Google’s decisions here than any union: the re-org already shifted the power, and no union was involved. Plenty of unionised workforces across Europe still attract large tech investment. If a move to the US happens, it happens regardless of the union. It’s hard to predict, but it would probably happen over a longer timeframe.
+
+Right now, London is still a strategic location: the new office has just been built, we are actively hiring, competitors are expanding their London offices, and the company has deals with the UK government. We are trying to make change happen now, while we still have leverage.
+
+Most importantly, we are part of an international movement: our campaign is tied to similar efforts in the US. Winning recognition in the UK would hugely bolster and empower our colleagues worldwide, and workers at other frontier labs too.
+"""
+
+[[card]]
+quote = "Research needs agile leadership and flexibility. We can’t be bogged down in negotiations or union-approved roles."
+headline = "No unnecessary slowdown."
+sub = "Employee voice is the agile safety mechanism regulation can’t be."
+answer = """
+We have no intention of introducing unnecessary slowdown. But safety has to come first, and many have warned that the current pace of AI development is irresponsible.
+
+Regulation can’t keep up with that pace. An employee voice in decision-making is the flexible, agile check that complements it.
+"""
+
+[[card]]
+quote = "Governments should decide on military use and AI regulation, not employees."
+headline = "Our labour, our responsibility."
+sub = "Regulation only works alongside strong workers’ rights and the freedom to raise concerns."
+answer = """
+As workers, we are made complicit in the company’s decisions without having a say in them. Many of our demands should become law, but while regulation struggles to keep up, workers are the first line of oversight.
+
+As union members, we’re also consulted by policymakers, so we can help shape regulation from a worker’s perspective, not just the company’s.
+
+Unions have long taken on this social responsibility. Australia’s green bans are one example.
+"""

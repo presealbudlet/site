@@ -12,6 +12,8 @@ generate_sitemap = false
 # Shared across templates (nav, footer). Kept here so there is a single source
 # of truth rather than repeating the value in each page's front matter.
 join_url = "https://join.cwu.org/"
+# UTAW's Instagram, linked by the Instagram icon in the nav and footer.
+instagram_url = "https://www.instagram.com/utaw_uk/"
 # Contact address shown in the footer and in demand texts. In data/demands.toml
 # write {contact_email} where it should appear; it's swapped in at build time.
 contact_email = "alphabet@utaw.tech"

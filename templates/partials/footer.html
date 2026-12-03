@@ -5,6 +5,8 @@
 <footer class="footer">
   <div class="footer-inner">
     <div class="brand-lockup brand-lockup--footer">
+      {% set social_class = "social-link--footer" %}
+      {% include "partials/instagram.html" %}
       <img src="{{ get_url(path='utaw-logo-white.png') }}" alt="UTAW — United Tech &amp; Allied Workers" class="footer-logo">
       <span class="brand-affiliation" aria-label="at DeepMind">
         <span class="at" aria-hidden="true">@</span><span class="name">DeepMind</span>

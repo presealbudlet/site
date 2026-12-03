@@ -125,10 +125,37 @@ body {
 
 .nav .brand-affiliation { font-size: 1.05rem; }
 
+/* Instagram icon to the left of the UTAW logo (templates/partials/instagram.html):
+   a white glyph on a soft round backing so it reads clearly on the navy. */
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2em;
+  height: 2em;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--white);
+  line-height: 0;
+  transition: background 0.15s, color 0.15s;
+}
+
+.social-link:hover {
+  background: var(--cyan);
+  color: var(--navy);
+}
+
+.social-link svg { width: 1.1em; height: 1.1em; }
+
+.social-link--nav    { font-size: 1.3rem; }
+.social-link--footer { font-size: 1.6rem; }
+
 /* Keep the "@ DeepMind" lockup from crowding the mobile hamburger */
 @media (max-width: 400px) {
   .brand-lockup { gap: 0.6rem; }
   .nav .brand-affiliation { font-size: 0.95rem; }
+  .social-link--nav { font-size: 1.15rem; }
 }
 
 /* Hidden checkbox powers the mobile toggle — no JS needed */

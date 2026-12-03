@@ -1,0 +1,9 @@
+{# Instagram icon linking to config.extra.instagram_url. Used to the left
+   of the UTAW logo in the nav and the footer; size it with .social-link--nav/--footer. #}
+<a href="{{ config.extra.instagram_url }}" class="social-link {{ social_class | default(value='') }}" target="_blank" rel="noopener noreferrer" aria-label="UTAW on Instagram">
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2">
+    <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/>
+    <circle cx="12" cy="12" r="4.25"/>
+    <circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/>
+  </svg>
+</a>

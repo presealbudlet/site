@@ -25,6 +25,7 @@ not in the templates.**
 | Carousel heading and intro paragraph | Hardcoded in `templates/index.html` (the `.why-static` block) |
 | Footer tagline | `content/_index.md` → `footer_tagline`; the default is in `templates/partials/footer.html` |
 | Nav links | `templates/partials/nav.html` |
+| Instagram link (icon next to the logo in the nav and footer) | `config.toml` → `extra.instagram_url`; the icon is `templates/partials/instagram.html` |
 | Join URL | `config.toml` → `extra.join_url` (used by the nav, hero and footer) |
 | Contact email | `config.toml` → `extra.contact_email` (shown in the footer; write `{contact_email}` in `data/demands.toml` to insert it) |
 | Site title, description, base URL | `config.toml` |

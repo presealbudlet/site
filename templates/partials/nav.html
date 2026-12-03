@@ -7,6 +7,8 @@
 <header class="site-header">
   <nav class="nav" aria-label="Main navigation">
     <div class="brand-lockup">
+      {% set social_class = "social-link--nav" %}
+      {% include "partials/instagram.html" %}
       <a href="{{ home_url }}" class="nav-logo-link" aria-label="UTAW at DeepMind — home">
         <img src="{{ get_url(path='utaw-logo-white.png') }}" alt="UTAW — United Tech &amp; Allied Workers" class="nav-logo">
       </a>
@@ -23,7 +25,7 @@
     </label>
 
     <ul class="nav-links" role="list">
-      <li><a href="{{ home_url }}#why">Why We're Doing This</a></li>
+      <li><a href="{{ home_url }}#why">Why</a></li>
       <li><a href="{{ home_url }}#who-we-are">Who We Are</a></li>
       <li><a href="{{ home_url }}#demands">Our Demands</a></li>
       <li><a href="{{ home_url }}#story-so-far">The Story So Far</a></li>

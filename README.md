@@ -69,10 +69,11 @@ Markdown works in the multi-line `"""` fields and in FAQ answers and demand text
   `precedents/` images.
 - `brand/og-image.html`: the source for `og-image.png`. Render it at 1200×630
   to regenerate the image. `brand/utaw-logo.svg` is the source logo.
-- `static/robots.txt`, `static/ai.txt` and `static/.well-known/`: these block AI
-  crawlers and deliberately *allow* search crawlers so they can see the
-  `noindex` tag. The comments in `robots.txt` explain why it shouldn't be
-  changed to `Disallow: /`.
+- `static/robots.txt`, `static/ai.txt` and `static/.well-known/`: these allow
+  search crawlers (the homepage is indexable and Zola publishes
+  `/sitemap.xml`) but block AI crawlers. The homepage also carries a
+  `noai, noimageai` robots tag. The 404 page and the redirect stubs stay
+  `noindex`.
 - `static/4efff1c7fd/`: redirect stubs from an old URL path to `/`.
 - `CNAME` (root, `gdmunion.co.uk`) and `static/CNAME` (`www.gdmunion.co.uk`)
   are for domain setup.

@@ -4,9 +4,9 @@ description = "Google DeepMind UK employees are unionising for enforceable red l
 default_language = "en"
 minify_html = true
 generate_feeds = false
-# No sitemap: the site carries noindex on every page and we do not want it
-# listed in search results, so there is nothing to advertise to crawlers.
-generate_sitemap = false
+# The site is meant to be found in search, so publish a sitemap
+# (/sitemap.xml, also listed in robots.txt).
+generate_sitemap = true
 
 [extra]
 # Shared across templates (nav, footer). Kept here so there is a single source

@@ -253,6 +253,73 @@
     </div>
   </section>
 
+  {% set ub = load_data(path="data/unionbusting.toml") %}
+  {% set ub_total = ub.card | length %}
+  {# "What You May Hear": a carousel of double-faced cards, one per union
+     busting leaflet, two to a view (one on phones). Front: the argument (top)
+     and our answer in one line (bottom), given equal space. Back: the full
+     answer. The track is a native scroll-snap row; ub.js adds flipping and
+     the arrows, dots and counter. With no JS both faces show, one above the
+     other. #}
+  <section id="union-busting" class="section">
+    <div class="container">
+      <h2 class="section-title">What You May Hear</h2>
+      <div class="section-content">
+        {{ section.extra.union_busting_intro | markdown | safe }}
+      </div>
+    </div>
+
+    <div class="ub" data-ub role="region" aria-roledescription="carousel" aria-label="Anti-union arguments and our answers">
+      <div class="ub-track" data-ub-track>
+        {% for c in ub.card %}
+        {% set num %}{% if loop.index < 10 %}0{% endif %}{{ loop.index }}{% endset %}
+        <article class="ub-card" data-ub-card id="ub-{{ loop.index }}"
+                 role="group" aria-roledescription="slide"
+                 aria-label="{{ loop.index }} of {{ ub_total }}: {{ c.topic }}">
+          <div class="ub-inner">
+            <div class="ub-face ub-front" data-ub-front>
+              <div class="ub-hear">
+                <p class="ub-label">You may hear</p>
+                <p class="ub-meta"><span class="ub-num">{{ num }}</span> {{ c.topic }}</p>
+                <p class="ub-quote">&ldquo;{{ c.quote }}&rdquo;</p>
+              </div>
+              <div class="ub-reply">
+                <p class="ub-label ub-label--dark">Our answer</p>
+                <h3 class="ub-headline">{{ c.headline }}</h3>
+                <p class="ub-sub">{{ c.sub }}</p>
+              </div>
+              <button type="button" class="ub-flip" data-ub-flip>
+                {% include "partials/flip-icon.html" %} Read our answer
+              </button>
+            </div>
+            <div class="ub-face ub-back" data-ub-back>
+              <p class="ub-meta ub-meta--dark"><span class="ub-num">{{ num }}</span> {{ c.topic }}</p>
+              <p class="ub-back-headline">{{ c.headline }}</p>
+              <div class="ub-answer">{{ c.answer | markdown | safe }}</div>
+              <button type="button" class="ub-flip ub-flip--back" data-ub-flip>
+                {% include "partials/flip-icon.html" %} Back to the argument
+              </button>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+
+      <div class="ub-controls">
+        <p class="ub-count" data-ub-count aria-live="polite"></p>
+        <div class="ub-dots" data-ub-dots role="group" aria-label="Choose a page of cards"></div>
+        <div class="ub-arrows">
+          <button type="button" class="ub-arrow" data-ub-prev aria-label="Previous cards">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="ub-arrow" data-ub-next aria-label="Next cards">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="join" class="section section--tint">
     <div class="container">
       <h2 class="section-title">How to Join</h2>
@@ -295,5 +362,6 @@
   <script src="{{ get_url(path='carousel.js') }}" defer></script>
   <script src="{{ get_url(path='demands.js') }}" defer></script>
   <script src="{{ get_url(path='faq.js') }}" defer></script>
+  <script src="{{ get_url(path='ub.js') }}" defer></script>
 </body>
 </html>

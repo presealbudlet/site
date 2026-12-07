@@ -1454,6 +1454,323 @@ html:has(dialog[open]) { overflow: hidden; }
 
 .section-content .timeline--next .timeline-date { color: rgba(255, 255, 255, 0.55); }
 
+/* ─── 13c. "What You May Hear" carousel (union busting cards) ──────
+   A native scroll-snap row of double-faced cards, one per leaflet: 2 to a
+   view, 1 (with the next peeking in) on phones.
+   Front: the argument on navy and our one-line answer, given equal space.
+   Back: the full answer.
+   Without JS both faces show, one above the other. ub.js adds .is-enhanced,
+   which stacks the faces in one grid cell (so a card is as tall as its
+   taller face) and flips between them; it also adds the controls. */
+.ub {
+  --ub-per: 2;
+  --ub-gap: 1.25rem;
+  max-width: 1120px;
+  margin: 0.5rem auto 0;
+  padding: 0 2rem;
+}
+
+.ub-track {
+  position: relative; /* ub.js measures card offsets from here */
+  display: flex;
+  gap: var(--ub-gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  /* room for the card shadows, which the scroll box would otherwise clip */
+  padding: 0.5rem 0.5rem 1.5rem;
+  margin: 0 -0.5rem;
+  scroll-padding: 0 0.5rem;
+}
+
+.ub.is-enhanced .ub-track { scrollbar-width: none; }
+.ub.is-enhanced .ub-track::-webkit-scrollbar { display: none; }
+
+.ub-card {
+  flex: 0 0 calc((100% - (var(--ub-per) - 1) * var(--ub-gap)) / var(--ub-per));
+  scroll-snap-align: start;
+  display: flex;
+  -webkit-perspective: 1600px;
+  perspective: 1600px;
+}
+
+.ub-inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ub-gap);
+}
+
+.ub-face {
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 24px -12px rgba(1, 21, 72, 0.35);
+}
+
+.ub-front {
+  flex: 1;
+  display: grid;
+  grid-template-rows: 1fr 1fr auto; /* argument and answer get the same space */
+}
+
+/* Enhanced: both faces in one cell, back turned away */
+.ub.is-enhanced .ub-inner {
+  display: grid;
+  -webkit-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+  /* NOTE: nothing here that creates a containing block (filter etc.) — it
+     would flatten the 3D context and break backface-visibility. */
+}
+
+.ub.is-enhanced .ub-face {
+  grid-area: 1 / 1;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.ub.is-enhanced .ub-back {
+  -webkit-transform: rotateY(180deg);
+  transform: rotateY(180deg);
+}
+
+.ub.is-enhanced .ub-card.is-flipped .ub-inner {
+  -webkit-transform: rotateY(180deg);
+  transform: rotateY(180deg);
+}
+
+.ub.is-enhanced .ub-face { cursor: pointer; }
+
+.ub-hear,
+.ub-reply {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.4rem 1.5rem;
+}
+
+.ub-hear { background: var(--navy); color: var(--white); }
+
+.ub-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  color: var(--cyan);
+  margin-bottom: 0.45rem;
+}
+
+.ub-label--dark { color: var(--blue); }
+
+.ub-meta {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 0.65rem;
+}
+
+.ub-meta--dark { color: var(--blue); }
+
+.ub-num {
+  display: inline-block;
+  margin-right: 0.5em;
+  padding-right: 0.55em;
+  border-right: 1px solid currentColor;
+}
+
+/* The argument and the headline answer are sized to carry equal weight */
+.ub-quote {
+  font-size: 1.2rem;
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--white);
+  text-wrap: pretty;
+}
+
+.ub-headline {
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--navy);
+  text-wrap: balance;
+}
+
+.ub-sub {
+  margin-top: 0.45rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--blue-dark);
+  text-wrap: balance;
+}
+
+/* "Read our answer" / "Back to the argument" */
+.ub-flip { display: none; }
+
+.ub.is-enhanced .ub-flip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 0.85rem 0 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--blue);
+  cursor: pointer;
+}
+
+.ub.is-enhanced .ub-front > .ub-flip {
+  align-self: stretch;
+  margin: 0 1.5rem;
+  padding: 0.8rem 0 0.95rem;
+  border-top: 1px solid var(--border);
+}
+
+.ub-flip svg { width: 16px; height: 16px; flex-shrink: 0; }
+.ub-flip:hover { color: var(--navy); }
+
+/* Back face: the full answer */
+.ub-back {
+  display: flex;
+  flex-direction: column;
+  padding: 1.4rem 1.5rem 1.3rem;
+  border-top: 3px solid var(--cyan);
+}
+
+.ub-back-headline {
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--navy);
+  margin-bottom: 0.7rem;
+  text-wrap: balance;
+}
+
+.ub-answer {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.ub-answer p + p,
+.ub-answer p + blockquote,
+.ub-answer blockquote + p { margin-top: 0.65rem; }
+
+.ub-answer a { color: var(--blue); }
+.ub-answer a:hover { color: var(--blue-dark); }
+
+.ub-answer blockquote {
+  padding: 0.1rem 0 0.1rem 0.85rem;
+  border-left: 3px solid var(--cyan);
+  color: var(--navy);
+  font-style: italic;
+}
+
+/* The attribution line under a colleague's quote */
+.ub-answer blockquote p + p {
+  margin-top: 0.2rem;
+  font-size: 0.8rem;
+  font-style: normal;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.ub-controls { display: none; }
+
+.ub.is-enhanced .ub-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.25rem;
+}
+
+.ub-count {
+  min-width: 6rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--navy);
+}
+
+.ub-dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ub-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: rgba(1, 21, 72, 0.22);
+  cursor: pointer;
+}
+
+.ub-dot:hover { background: rgba(1, 21, 72, 0.45); }
+
+.ub-dot.is-active {
+  width: 24px;
+  background: var(--blue);
+}
+
+.ub-arrows {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.ub-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(1, 21, 72, 0.2);
+  background: var(--white);
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.ub-arrow svg { width: 20px; height: 20px; }
+
+.ub-arrow:hover:not(:disabled) {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
+}
+
+.ub-arrow:disabled { opacity: 0.35; cursor: default; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ub-inner { transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.3, 1); }
+  .ub-dot,
+  .ub-arrow { transition: background 0.15s, border-color 0.15s, color 0.15s, width 0.25s ease; }
+}
+
+/* Phones: one card, with the next one peeking in */
+@media (max-width: 640px) {
+  .ub { --ub-gap: 0.85rem; padding: 0 1.25rem; }
+  .ub-card { flex-basis: 86%; }
+  .ub-dots { display: none; }
+}
+
 /* ─── 14. FAQ accordion ─────────────────────────────────────────── */
 /* Two columns of topic groups (first half of the topics left, the rest
    right), each growing on its own as answers open. Stacks below 820px. */

@@ -77,6 +77,12 @@ who_we_are_cta = "We'd love you to join us!"
 # "The Story So Far" timeline lives in data/story.toml
 story_next_intro = "The recognition process will proceed as follows:"
 
+# Intro to "What You May Hear" (the union busting arguments; the arguments
+# themselves are in data/unionbusting.toml).
+union_busting_intro = """
+Anti-union messages are expected in every union campaign, and tend to rely on some common arguments. They can sound convincing the first time you hear them, so it’s important to familiarise yourself.
+"""
+
 negotiate_intro = """
 The message from Google's leadership is that we can only negotiate pay, holiday and
 hours — [the minimum scope guaranteed by law](#faq-scope). **There is considerable historical

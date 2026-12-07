@@ -272,7 +272,6 @@
     <div class="ub" data-ub role="region" aria-roledescription="carousel" aria-label="Anti-union arguments and our answers">
       <div class="ub-track" data-ub-track>
         {% for c in ub.card %}
-        {% set num %}{% if loop.index < 10 %}0{% endif %}{{ loop.index }}{% endset %}
         <article class="ub-card" data-ub-card id="ub-{{ loop.index }}"
                  role="group" aria-roledescription="slide"
                  aria-label="{{ loop.index }} of {{ ub_total }}: {{ c.topic }}">
@@ -280,7 +279,7 @@
             <div class="ub-face ub-front" data-ub-front>
               <div class="ub-hear">
                 <p class="ub-label">You may hear</p>
-                <p class="ub-meta"><span class="ub-num">{{ num }}</span> {{ c.topic }}</p>
+                <p class="ub-meta"><span class="ub-num">{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span> {{ c.topic }}</p>
                 <p class="ub-quote">&ldquo;{{ c.quote }}&rdquo;</p>
               </div>
               <div class="ub-reply">
@@ -293,7 +292,7 @@
               </button>
             </div>
             <div class="ub-face ub-back" data-ub-back>
-              <p class="ub-meta ub-meta--dark"><span class="ub-num">{{ num }}</span> {{ c.topic }}</p>
+              <p class="ub-meta ub-meta--dark"><span class="ub-num">{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span> {{ c.topic }}</p>
               <p class="ub-back-headline">{{ c.headline }}</p>
               <div class="ub-answer">{{ c.answer | markdown | safe }}</div>
               <button type="button" class="ub-flip ub-flip--back" data-ub-flip>

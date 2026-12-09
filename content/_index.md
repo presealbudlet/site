@@ -8,7 +8,7 @@ title = "UTAW at DeepMind"
 hero_title = "DeepMind Employees Are Unionising"
 hero_mission_label = "To honour our original mission:"
 hero_mission_quote = "To build AI responsibly to benefit humanity."
-hero_cta_label = "Join the Union"
+hero_cta_label = "Join us"
 footer_tagline = "We are judged by what we stand for. **Your membership is critical.**"
 
 # Shown under the mission quote, set off by a cyan rule.
